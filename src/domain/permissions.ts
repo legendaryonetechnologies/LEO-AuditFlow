@@ -1,0 +1,45 @@
+import type { Permission, Role } from './types';
+
+export const PERMISSION_LABELS: Record<Permission, string> = {
+  'program.write': 'Create and edit audit programs',
+  'template.write': 'Build checklist versions',
+  'template.approve': 'Publish or reject checklist versions',
+  'audit.schedule': 'Schedule, reassign and cancel audits',
+  'audit.execute': 'Record observations and submit audits',
+  'audit.review': 'Approve or return submitted audits',
+  'finding.write': 'Raise and edit findings',
+  'finding.decide': 'Dismiss or reinstate findings',
+  'action.write': 'Plan and progress corrective actions',
+  'action.verify': 'Verify or reopen corrective actions',
+  'report.write': 'Draft audit reports',
+  'report.approve': 'Approve or reject audit reports',
+  'record.archive': 'Archive and restore records',
+  'data.export': 'Export CSV, Excel and PDF',
+  'data.import': 'Import records',
+  'settings.manage': 'Change settings, staff and data',
+};
+
+export const DEFAULT_PERMISSIONS: Record<Role, Permission[]> = {
+  audit_manager: [
+    'program.write',
+    'template.write',
+    'template.approve',
+    'audit.schedule',
+    'audit.execute',
+    'audit.review',
+    'finding.write',
+    'finding.decide',
+    'action.write',
+    'action.verify',
+    'report.write',
+    'report.approve',
+    'record.archive',
+    'data.export',
+    'data.import',
+    'settings.manage',
+  ],
+  auditor: ['template.write', 'audit.execute', 'finding.write', 'report.write', 'data.export'],
+  dept_owner: ['finding.write', 'action.write', 'data.export'],
+  action_owner: ['action.write', 'data.export'],
+  reviewer: ['template.approve', 'audit.review', 'finding.decide', 'action.verify', 'report.approve', 'data.export'],
+};
